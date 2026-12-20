@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout central licenses repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
 
       - name: Compile and run Zero-Dependency Rust license sync engine
         env:
