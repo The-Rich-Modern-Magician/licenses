@@ -109,10 +109,11 @@ fn main() {
     repos_json
         .match_indices("\"created_at\":")
         .filter_map(|(anchor, _)| {
-            let chunk = &repos_json[repos_json[..anchor].rfind('{').unwrap_or(0)
+            let chunk = &repos_json[repos_json[..anchor].rfind("{\"id\":").unwrap_or(0)
                 ..repos_json[anchor..]
                     .find("},{\"id\":")
                     .map_or(repos_json.len(), |i| anchor + i)];
+
 
             let years = ["created_at", "pushed_at"]
                 .map(|k| extract_json_str(chunk, k).and_then(|s| s.get(..4)));
