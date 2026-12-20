@@ -111,8 +111,7 @@ fn main() {
         .filter_map(|(anchor, _)| {
             let chunk = &repos_json[repos_json[..anchor].rfind('{').unwrap_or(0)
                 ..repos_json[anchor..]
-                    .find(",\"permissions\":")
-                    .or_else(|| repos_json[anchor..].find("},{\"id\":"))
+                    .find("},{\"id\":")
                     .map_or(repos_json.len(), |i| anchor + i)];
 
             let years = ["created_at", "pushed_at"]
